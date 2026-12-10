@@ -3,7 +3,7 @@
 set -euo pipefail
 KU=maryamasim05
 DU=maryam05
-APP_URL=http://localhost:8000
+APP_URL=http://localhost:8001
 IMAGE=$DU/fa23-bcs-047-food101
 
 BATCH=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- data/ | grep '\.csv$' | tail -n1 || true)
@@ -52,5 +52,5 @@ cp model/model.pt out/ckpt/
 echo "{\"id\":\"$KU/fa23-bcs-047-ckpt\",\"title\":\"fa23-bcs-047-ckpt\",\"licenses\":[{\"name\":\"CC0-1.0\"}]}" > out/ckpt/dataset-metadata.json
 kaggle datasets version -p out/ckpt -m "build $BUILD_NUMBER"
 docker rm -f food101 || true
-docker run -d --name food101 --restart always -p 8000:8000 $IMAGE:build-$BUILD_NUMBER
+docker run -d --name food101 --restart always -p 8001:8000 $IMAGE:build-$BUILD_NUMBER
 echo "model deployed"
