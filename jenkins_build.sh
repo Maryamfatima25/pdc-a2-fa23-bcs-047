@@ -1,8 +1,8 @@
 #!/bin/bash
 # Paste into Jenkins > Build Steps > Execute shell
 set -euo pipefail
-KU=MaryamAsim05
-DU=Maryam05
+KU=maryamasim05
+DU=maryam05
 APP_URL=http://localhost:80
 IMAGE=$DU/fa23-bcs-047-food101
 
